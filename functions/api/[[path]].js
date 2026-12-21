@@ -36,7 +36,7 @@ export async function onRequest({request,env,params}){
   try{
     const path=Array.isArray(params.path)?params.path.join("/"):params.path;
     if(path==="stats"&&request.method==="GET")return json({live:false,count:0,cents:0});
-    if(!env.DB||!env.STRIPE_PAYMENT_LINK_ID||!env.STRIPE_SECRET_KEY||!env.STRIPE_SECRET_KEY.startsWith("sk_test_"))return json({error:"Sandbox certificate service has not been configured yet."},503);
+    if(!env.DB||!env.STRIPE_PAYMENT_LINK_ID||!env.STRIPE_SECRET_KEY||!/^(?:sk|rk)_test_/.test(env.STRIPE_SECRET_KEY))return json({error:"Sandbox certificate service has not been configured yet."},503);
     if(path==="webhook"&&request.method==="POST"){
       const raw=await request.text();
       if(!await verifySignature(raw,request.headers.get("Stripe-Signature"),env.STRIPE_WEBHOOK_SECRET))return json({error:"Invalid signature"},400);
