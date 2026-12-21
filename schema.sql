@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS test_contributions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  session_id TEXT NOT NULL UNIQUE,
+  cents INTEGER NOT NULL CHECK (cents >= 100),
+  paid_at TEXT NOT NULL
+);
