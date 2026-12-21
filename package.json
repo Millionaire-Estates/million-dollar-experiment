@@ -1,0 +1,8 @@
+{
+  "name": "million-dollar-experiment",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/sandbox.mjs"
+  }
+}
